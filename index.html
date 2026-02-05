@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE OBSIDIAN | Fine Dining Experience</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for standalone file) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-black': '#0a0a0a',
+                        'luxury-white': '#f8f8f8',
+                        'deep-blue': '#0F172A', // Midnight Navy
+                        'rich-red': '#7F1D1D',   // Bordeaux
+                        'gold-accent': '#C5A059'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animation Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #f8f8f8;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* Custom Hover Effects */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-luxury:hover::before {
+            left: 100%;
+        }
+
+        /* Image Parallax Effect */
+        .parallax-img {
+            transition: transform 0.5s ease-out;
+        }
+        
+        /* Smooth Text Selection */
+        ::selection {
+            background: #7F1D1D;
+            color: white;
+        }
+
+        /* Nav Blur */
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 10, 0.85);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-rich-red selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 border-b border-white/10">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif font-bold tracking-widest text-white uppercase border-l-4 border-rich-red pl-3">
+                The Obsidian
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-12 text-sm tracking-widest uppercase text-gray-300 font-light">
+                <a href="#story" class="hover:text-rich-red transition-colors duration-300">Story</a>
+                <a href="#menu" class="hover:text-rich-red transition-colors duration-300">Menu</a>
+                <a href="#chef" class="hover:text-rich-red transition-colors duration-300">Chef</a>
+                <a href="#ambience" class="hover:text-rich-red transition-colors duration-300">Gallery</a>
+                <a href="#reservations" class="px-6 py-2 border border-deep-blue hover:border-rich-red hover:bg-rich-red/10 transition-all duration-300 text-white">
+                    Reserve
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-luxury-black z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#story" class="text-2xl font-serif text-white hover:text-rich-red mobile-link">Our Story</a>
+            <a href="#menu" class="text-2xl font-serif text-white hover:text-rich-red mobile-link">Menu</a>
+            <a href="#reservations" class="text-2xl font-serif text-white hover:text-rich-red mobile-link">Reservations</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2574&auto=format&fit=crop" 
+                 alt="Luxury Dining Interior" 
+                 class="w-full h-full object-cover opacity-60 scale-105 animate-pulse-slow">
+            <div class="absolute inset-0 bg-hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <p class="reveal text-sm md:text-base tracking-[0.3em] uppercase text-gray-400 mb-6 border-b border-rich-red inline-block pb-2">Est. 2024</p>
+            <h1 class="reveal reveal-delay-100 text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 leading-tight">
+                Beyond Taste.<br>
+                <span class="italic font-light text-gray-200">Pure Emotion.</span>
+            </h1>
+            <p class="reveal reveal-delay-200 text-gray-300 text-lg md:text-xl font-light tracking-wide mb-10 max-w-2xl mx-auto">
+                An immersive culinary journey where minimalist elegance meets explosive flavor.
+            </p>
+            <div class="reveal reveal-delay-300 flex flex-col md:flex-row justify-center gap-6">
+                <a href="#reservations" class="btn-luxury px-10 py-4 bg-white text-luxury-black font-semibold tracking-widest uppercase hover:bg-gray-200 transition-colors border-l-4 border-deep-blue">
+                    Reserve A Table
+                </a>
+                <a href="#menu" class="btn-luxury px-10 py-4 bg-transparent border border-white text-white font-semibold tracking-widest uppercase hover:bg-white/10 hover:border-rich-red transition-all">
+                    View Menu
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/50"></i>
+        </div>
+    </header>
+
+    <!-- 2. BRAND STORY & PHILOSOPHY (White BG) -->
+    <section id="story" class="py-24 bg-luxury-white text-luxury-black relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <div class="relative">
+                        <!-- Border Accent -->
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-deep-blue"></div>
+                        <img src="https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?q=80&w=2670&auto=format&fit=crop" 
+                             alt="Chef Plating" 
+                             class="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-rich-red"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal reveal-delay-200">
+                    <span class="text-rich-red tracking-[0.2em] uppercase text-sm font-bold mb-4 block">Our Philosophy</span>
+                    <h2 class="text-4xl md:text-5xl font-serif mb-8 leading-tight">
+                        Culinary Artistry <br> 
+                        <span class="italic text-gray-500">Rooted in Tradition.</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                        At The Obsidian, we believe that dining is not merely sustenance, but a narrative. Our philosophy is rooted in the "Less is More" approach—sourcing the absolute finest ingredients from around the globe and allowing their natural brilliance to shine through masterful technique.
+                    </p>
+                    <p class="text-gray-600 mb-10 leading-relaxed font-light">
+                        Every plate is a canvas, every flavor a stroke of genius. Led by Chef Alexandre Vane, we invite you to disconnect from the noise of the world and reconnect with the primal joy of exquisite taste.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="h-px w-12 bg-deep-blue"></div>
+                        <span class="font-serif italic text-xl">Chef Alexandre Vane</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SIGNATURE HIGHLIGHTS (Black BG) -->
+    <section class="py-24 bg-luxury-black text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-serif mb-4">Curated Highlights</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-deep-blue to-rich-red mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group reveal relative overflow-hidden border border-white/10 hover:border-rich-red transition-all duration-500">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?q=80&w=2670&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8 bg-neutral-900 relative">
+                        <h3 class="text-xl font-serif mb-2 text-white">Wagyu A5 Tartare</h3>
+                        <p class="text-gray-400 text-sm font-light mb-4">Oscietra caviar, cured egg yolk, gold leaf.</p>
+                        <span class="absolute bottom-0 left-0 w-0 h-1 bg-deep-blue group-hover:w-full transition-all duration-500"></span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group reveal reveal-delay-100 relative overflow-hidden border border-white/10 hover:border-rich-red transition-all duration-500">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=2669&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8 bg-neutral-900 relative">
+                        <h3 class="text-xl font-serif mb-2 text-white">Blue Lobster</h3>
+                        <p class="text-gray-400 text-sm font-light mb-4">Saffron beurre blanc, vanilla foam, fennel.</p>
+                        <span class="absolute bottom-0 left-0 w-0 h-1 bg-deep-blue group-hover:w-full transition-all duration-500"></span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group reveal reveal-delay-200 relative overflow-hidden border border-white/10 hover:border-rich-red transition-all duration-500">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2670&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8 bg-neutral-900 relative">
+                        <h3 class="text-xl font-serif mb-2 text-white">The Smoked Old Fashioned</h3>
+                        <p class="text-gray-400 text-sm font-light mb-4">Japanese whisky, maple, hickory smoke.</p>
+                        <span class="absolute bottom-0 left-0 w-0 h-1 bg-deep-blue group-hover:w-full transition-all duration-500"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FULL MENU PREVIEW (White BG) -->
+    <section id="menu" class="py-24 bg-luxury-white text-luxury-black border-t-4 border-deep-blue">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16 reveal">
+                <span class="text-deep-blue tracking-widest uppercase text-sm font-bold">Seasonal Tasting</span>
+                <h2 class="text-4xl md:text-5xl font-serif mt-2">The Autumn Menu</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Left Col -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-serif mb-8 border-l-4 border-rich-red pl-4">Starters</h3>
+                    <div class="space-y-8">
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-rich-red transition-colors">Scallop Carpaccio</h4>
+                                <span class="font-serif">$32</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Yuzu pearl, truffle oil, micro coriander.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-rich-red transition-colors">Foie Gras Terrine</h4>
+                                <span class="font-serif">$45</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Fig jam, toasted brioche, balsamic reduction.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-rich-red transition-colors">Forest Mushroom Soup</h4>
+                                <span class="font-serif">$28</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Porcini foam, crispy shallots, thyme oil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Col -->
+                <div class="reveal reveal-delay-200">
+                    <h3 class="text-2xl font-serif mb-8 border-l-4 border-deep-blue pl-4">Mains</h3>
+                    <div class="space-y-8">
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-deep-blue transition-colors">Pan-Seared Sea Bass</h4>
+                                <span class="font-serif">$58</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Cauliflower puree, caviar butter sauce, asparagus.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-deep-blue transition-colors">Duck Breast Magret</h4>
+                                <span class="font-serif">$62</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Cherry reduction, parsnip crisps, wild rice.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-baseline border-b border-gray-200 pb-2 mb-2">
+                                <h4 class="text-lg font-medium group-hover:text-deep-blue transition-colors">Rack of Lamb</h4>
+                                <span class="font-serif">$75</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-light">Herb crust, potato fondant, rosemary jus.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16 reveal">
+                <a href="#" class="inline-block border-b border-black pb-1 uppercase tracking-widest text-xs hover:text-rich-red hover:border-rich-red transition-all">View Full Wine List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CHEF PROFILE (Black BG) -->
+    <section id="chef" class="py-24 bg-luxury-black relative overflow-hidden">
+        <!-- Subtle Pattern Overlay -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#444 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12 border border-white/10 p-8 md:p-12 bg-neutral-900/50 backdrop-blur-sm">
+                <div class="md:w-1/3 reveal">
+                    <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=2680&auto=format&fit=crop" 
+                         alt="Executive Chef" 
+                         class="w-full h-auto object-cover grayscale border-b-4 border-rich-red shadow-2xl">
+                </div>
+                <div class="md:w-2/3 reveal reveal-delay-200 text-white">
+                    <h3 class="text-deep-blue font-bold uppercase tracking-widest mb-2 text-sm">Executive Chef</h3>
+                    <h2 class="text-4xl font-serif mb-6">Alexandre Vane</h2>
+                    <p class="text-gray-300 font-light leading-relaxed mb-8 text-lg">
+                        "To cook is to capture a memory. My goal is not just to feed, but to transport. Every ingredient tells a story of the earth it came from, and it is my honor to translate that story onto your plate."
+                    </p>
+                    <div class="flex gap-4">
+                        <span class="px-4 py-1 border border-white/20 text-xs tracking-widest uppercase text-gray-400">Michelin Star 2022</span>
+                        <span class="px-4 py-1 border border-white/20 text-xs tracking-widest uppercase text-gray-400">James Beard Award</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. AMBIENCE & INTERIOR (White BG) -->
+    <section id="ambience" class="py-24 bg-luxury-white">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-serif text-luxury-black">The Atmosphere</h2>
+                    <p class="text-gray-500 mt-2 font-light">Designed for intimacy and grandeur.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 h-[600px] md:h-[800px]">
+                <!-- Large Image -->
+                <div class="md:col-span-8 md:row-span-2 relative overflow-hidden group reveal">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2670&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <!-- Small Image 1 -->
+                <div class="md:col-span-4 relative overflow-hidden group reveal reveal-delay-100">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2670&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                </div>
+                <!-- Small Image 2 -->
+                <div class="md:col-span-4 relative overflow-hidden group reveal reveal-delay-200">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2670&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. WINE & BEVERAGE (Black BG) -->
+    <section class="py-24 bg-luxury-black text-white relative border-b-4 border-rich-red">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 reveal">
+                    <h2 class="text-4xl font-serif mb-6">The Cellar</h2>
+                    <p class="text-gray-400 font-light mb-8 leading-relaxed">
+                        Our sommelier has curated a collection of over 400 labels, focusing on rare vintages from Bordeaux, Tuscany, and Napa Valley. Experience the perfect pairing to elevate your culinary journey.
+                    </p>
+                    <ul class="space-y-4 font-light text-gray-300">
+                        <li class="flex items-center gap-4">
+                            <span class="w-2 h-2 bg-rich-red rounded-full"></span> Rare Vintage Collection
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="w-2 h-2 bg-deep-blue rounded-full"></span> Artisanal Cocktails
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span class="w-2 h-2 bg-white rounded-full"></span> Sake & Spirits
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 reveal reveal-delay-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-white/10 p-6 hover:border-deep-blue transition-colors">
+                            <h4 class="font-serif text-lg mb-1">Château Margaux</h4>
+                            <p class="text-xs text-gray-500 uppercase">Premier Grand Cru</p>
+                        </div>
+                        <div class="border border-white/10 p-6 hover:border-deep-blue transition-colors">
+                            <h4 class="font-serif text-lg mb-1">Opus One</h4>
+                            <p class="text-xs text-gray-500 uppercase">Napa Valley 2018</p>
+                        </div>
+                        <div class="border border-white/10 p-6 hover:border-deep-blue transition-colors">
+                            <h4 class="font-serif text-lg mb-1">Dom Pérignon</h4>
+                            <p class="text-xs text-gray-500 uppercase">Plénitude 2</p>
+                        </div>
+                        <div class="border border-white/10 p-6 hover:border-deep-blue transition-colors">
+                            <h4 class="font-serif text-lg mb-1">Sassicaia</h4>
+                            <p class="text-xs text-gray-500 uppercase">Bolgheri 2017</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. RESERVATIONS (White BG) -->
+    <section id="reservations" class="py-24 bg-luxury-white relative">
+        <div class="container mx-auto px-6 max-w-3xl text-center">
+            <div class="reveal">
+                <i data-lucide="calendar" class="w-8 h-8 mx-auto text-deep-blue mb-4"></i>
+                <h2 class="text-4xl md:text-5xl font-serif text-luxury-black mb-4">Secure Your Table</h2>
+                <p class="text-gray-500 mb-12">Reservations are released 30 days in advance. A credit card is required to hold your booking.</p>
+            </div>
+
+            <form class="reveal reveal-delay-100 bg-white p-10 shadow-xl border-t-4 border-deep-blue">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="text-left">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Date</label>
+                        <input type="date" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-rich-red transition-colors text-luxury-black font-serif">
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Guests</label>
+                        <select class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-rich-red transition-colors text-luxury-black font-serif bg-transparent">
+                            <option>2 Guests</option>
+                            <option>4 Guests</option>
+                            <option>6 Guests</option>
+                            <option>Private Event</option>
+                        </select>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Name</label>
+                        <input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-rich-red transition-colors text-luxury-black font-serif">
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Email</label>
+                        <input type="email" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-rich-red transition-colors text-luxury-black font-serif">
+                    </div>
+                </div>
+                <button type="button" class="w-full py-4 bg-luxury-black text-white uppercase tracking-widest hover:bg-rich-red transition-colors duration-300">
+                    Find A Table
+                </button>
+                <p class="mt-4 text-xs text-gray-400">For parties larger than 8, please contact our private dining team.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- 9. TESTIMONIALS (Black BG) -->
+    <section class="py-20 bg-luxury-black text-white text-center">
+        <div class="container mx-auto px-6 max-w-4xl reveal">
+            <div class="text-rich-red text-4xl font-serif mb-6">"</div>
+            <p class="text-2xl md:text-3xl font-serif italic leading-relaxed mb-8">
+                An absolute triumph of gastronomy. The attention to detail is unparalleled, and the atmosphere makes you feel like royalty.
+            </p>
+            <div class="flex items-center justify-center space-x-2 mb-2">
+                <i data-lucide="star" class="w-4 h-4 fill-current text-white"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-white"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-white"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-white"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current text-white"></i>
+            </div>
+            <p class="text-sm uppercase tracking-widest text-gray-400">The New York Times</p>
+        </div>
+    </section>
+
+    <!-- 10. LOCATION & CONTACT (White BG) -->
+    <section class="py-24 bg-luxury-white text-luxury-black border-t border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="reveal">
+                    <h3 class="text-lg font-serif font-bold mb-4 border-l-2 border-deep-blue pl-3">Location</h3>
+                    <p class="font-light text-gray-600">
+                        1050 Fifth Avenue<br>
+                        Manhattan, NY 10028<br>
+                        United States
+                    </p>
+                    <a href="#" class="inline-block mt-4 text-sm underline text-deep-blue hover:text-rich-red">Get Directions</a>
+                </div>
+                
+                <div class="reveal reveal-delay-100">
+                    <h3 class="text-lg font-serif font-bold mb-4 border-l-2 border-deep-blue pl-3">Hours</h3>
+                    <div class="flex justify-between max-w-xs font-light text-gray-600 mb-2">
+                        <span>Tue - Thu</span>
+                        <span>5:30 PM - 10:00 PM</span>
+                    </div>
+                    <div class="flex justify-between max-w-xs font-light text-gray-600 mb-2">
+                        <span>Fri - Sat</span>
+                        <span>5:30 PM - 11:00 PM</span>
+                    </div>
+                    <div class="flex justify-between max-w-xs font-light text-gray-600">
+                        <span>Sun - Mon</span>
+                        <span>Closed</span>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-200">
+                    <h3 class="text-lg font-serif font-bold mb-4 border-l-2 border-deep-blue pl-3">Contact</h3>
+                    <p class="font-light text-gray-600 mb-2">reservations@theobsidian.com</p>
+                    <p class="font-light text-gray-600 mb-4">+1 (212) 555-0199</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-deep-blue"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-deep-blue"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-deep-blue"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Placeholder -->
+            <div class="mt-16 w-full h-64 bg-gray-200 reveal border border-gray-300 relative overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1577086664693-894553052526?q=80&w=2670&auto=format&fit=crop" 
+                     class="w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 transition-all duration-700">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="bg-white px-6 py-2 uppercase tracking-widest text-xs font-bold shadow-lg">View on Google Maps</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FINAL CTA -->
+    <section class="py-32 relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-luxury-black">
+             <div class="absolute inset-0 bg-gradient-to-r from-deep-blue/20 to-rich-red/20"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 reveal">
+            <h2 class="text-5xl md:text-7xl font-serif text-white mb-8">An Experience Awaits</h2>
+            <a href="#reservations" class="inline-block px-12 py-5 border border-white text-white hover:bg-white hover:text-black transition-all duration-500 uppercase tracking-[0.2em] text-sm">
+                Book Your Experience
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-gray-600 py-12 border-t border-white/10 text-xs uppercase tracking-widest text-center">
+        <div class="container mx-auto px-6">
+            <p class="mb-4">&copy; 2024 The Obsidian Restaurant. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+                <a href="#" class="hover:text-white">Press Kit</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Sticky Navbar Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-blur', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('nav-blur', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
